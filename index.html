@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,10 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="ambient-orb orb-primary" aria-hidden="true"></div>
+  <div class="ambient-orb orb-accent" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a href="#" class="brand-logo" aria-label="Safe Haven Home">
@@ -26,7 +30,7 @@
           <span id="lang-label">RU</span>
         </button>
         <button type="button" class="control-btn" id="theme-toggle" aria-label="Switch Theme">
-          <span id="theme-icon">Dark</span>
+          <span id="theme-icon">Light</span>
         </button>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
           <span></span>
@@ -47,7 +51,7 @@
           </div>
 
           <h1 class="hero-title" data-i18n="hero.title">
-            Systemic Social Mobility Through Applied Education &amp; Ethical ISA
+            Systemic Social Mobility Through <span class="gradient-text">Applied Education</span> &amp; Ethical ISA
           </h1>
 
           <p class="hero-subtitle" data-i18n="hero.subtitle">
@@ -62,29 +66,153 @@
               View 6 + 2 Curriculum
             </a>
           </div>
+
+          <div class="hero-pills">
+            <span class="pill-item" data-i18n="hero.pill1">EU Regional Clusters</span>
+            <span class="pill-item" data-i18n="hero.pill2">Holistic Support Track</span>
+            <span class="pill-item" data-i18n="hero.pill3">Non-Commercial Governance</span>
+          </div>
         </div>
 
-        <div class="hero-metrics">
-          <div class="metric-card">
-            <span class="metric-value">6 + 2</span>
-            <span class="metric-label" data-i18n="metrics.duration">Months Intensive &amp; Career Track</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-value">10 - 12</span>
-            <span class="metric-label" data-i18n="metrics.cohort">Students per Mini-Cohort</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-value">10%</span>
-            <span class="metric-label" data-i18n="metrics.isa">Recyclable ISA Above $450/mo</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-value">80%+</span>
-            <span class="metric-label" data-i18n="metrics.placement">Target Placement Benchmark</span>
+        <div class="hero-visual">
+          <div class="showcase-card">
+            <div class="showcase-top">
+              <span class="showcase-tag" data-i18n="showcase.tag">INSTITUTIONAL ARCHITECTURE</span>
+              <span class="showcase-pill" data-i18n="showcase.pill">6 + 2 &amp; ISA</span>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="metric-card">
+                <span class="metric-value">6 + 2</span>
+                <span class="metric-label" data-i18n="metrics.duration">Months Intensive &amp; Career Track</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value">10 - 12</span>
+                <span class="metric-label" data-i18n="metrics.cohort">Students per Mini-Cohort</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value">10%</span>
+                <span class="metric-label" data-i18n="metrics.isa">Recyclable ISA Above $450/mo</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value">80%+</span>
+                <span class="metric-label" data-i18n="metrics.placement">Target Placement Benchmark</span>
+              </div>
+            </div>
+
+            <div class="showcase-footer">
+              <div class="cycle-step">
+                <span class="step-num">01</span>
+                <span class="step-text" data-i18n="cycle.s1">6-Mo Core + Corp. Adaptation</span>
+              </div>
+              <span class="step-arrow">-&gt;</span>
+              <div class="cycle-step">
+                <span class="step-num">02</span>
+                <span class="step-text" data-i18n="cycle.s2">2-Mo Internship &amp; Placement</span>
+              </div>
+              <span class="step-arrow">-&gt;</span>
+              <div class="cycle-step">
+                <span class="step-num">03</span>
+                <span class="step-text" data-i18n="cycle.s3">Recyclable ISA Fund</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
+
+    <section class="content-section" id="program">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="program.kicker">CURRICULUM &amp; COHORT DESIGN</span>
+          <h2 class="section-title" data-i18n="program.title">Structured 6 + 2 Pathway Built for Real Employability</h2>
+          <p class="section-desc" data-i18n="program.desc">
+            Small cohorts of 10 - 12 learners (up to 15 max) receive technical, financial, and language training alongside practical corporate readiness before entering 2-month internships.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="card-index">01</div>
+            <h3 class="card-title" data-i18n="prog.c1.title">Months 1 - 5: Core Skills Sprint</h3>
+            <p class="card-text" data-i18n="prog.c1.text">
+              Applied IT fundamentals, digital tools, financial literacy, and working language proficiency delivered in high-attention small groups.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-index">02</div>
+            <h3 class="card-title" data-i18n="prog.c2.title">Month 6: Corporate Adaptation</h3>
+            <p class="card-text" data-i18n="prog.c2.text">
+              Dedicated workplace readiness module covering business communication, workflow discipline, ethics, and employer expectations.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-index">03</div>
+            <h3 class="card-title" data-i18n="prog.c3.title">Months 7 - 8: Paid / Partner Track</h3>
+            <p class="card-text" data-i18n="prog.c3.text">
+              Two-month supervised career placement and portfolio sprint aimed at an 80%+ employment conversion rate.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-alt" id="isa">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="isa.kicker">SUSTAINABLE ECONOMICS &amp; EU CLUSTERS</span>
+          <h2 class="section-title" data-i18n="isa.title">Self-Renewing ISA Funding Across European Clusters</h2>
+          <p class="section-desc" data-i18n="isa.desc">
+            Graduates contribute 10% of income only after crossing the $450/month threshold, recycling capital into future cohorts across regional EU hubs.
+          </p>
+        </div>
+
+        <div class="feature-grid two-col">
+          <article class="feature-card highlight-card">
+            <div class="card-index accent-index">ISA</div>
+            <h3 class="card-title" data-i18n="isa.c1.title">Protective Income Share Agreement</h3>
+            <p class="card-text" data-i18n="isa.c1.text">
+              Zero upfront tuition barriers. Repayment activates solely once monthly earnings exceed $450, keeping early career cash flow protected while replenishing the hub pool.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-index">EU</div>
+            <h3 class="card-title" data-i18n="isa.c2.title">Regional European Union Expansion</h3>
+            <p class="card-text" data-i18n="isa.c2.text">
+              Modeled for balanced regional EU clusters rather than a single city dependency, enabling institutional grants, corporate partners, and cross-border scaling.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-copy">
+            <span class="section-kicker" data-i18n="cta.kicker">INSTITUTIONAL OUTREACH</span>
+            <h2 class="cta-title" data-i18n="cta.title">Build Scalable Social Mobility With Safe Haven</h2>
+            <p class="cta-text" data-i18n="cta.text">
+              Connect with the Safe Haven initiative for institutional partnerships, pilot cluster discussions, or program documentation.
+            </p>
+          </div>
+          <a href="mailto:safehaven.nco@gmail.com?subject=Safe%20Haven%20Institutional%20Inquiry" class="btn btn-primary" data-i18n="cta.btn">
+            Contact safehaven.nco@gmail.com
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">Safe Haven Initiative - Non-Commercial Social Mobility &amp; Education Hub</span>
+      <a href="mailto:safehaven.nco@gmail.com">safehaven.nco@gmail.com</a>
+    </div>
+  </footer>
 
   <script src="./script.js"></script>
 </body>
