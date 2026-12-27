@@ -1,219 +1,222 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Safe Haven - International Social Mobility &amp; Educational Hub</title>
-  <link rel="stylesheet" href="./style.css">
+  <title>Safe Haven - Social Mobility Initiative &amp; Educational Hub</title>
+  <meta name="description" content="Safe Haven is a conceptual and research consortium exploring non-profit social mobility through applied 6 + 2 education and ethical Income Share Agreement structures.">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("sh-theme");
+        if (t === "dark" || t === "light") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./header/header.css">
+  <link rel="stylesheet" href="./body/home.css">
 </head>
-<body>
-  <div class="ambient-grid" aria-hidden="true"></div>
-  <div class="ambient-orb orb-primary" aria-hidden="true"></div>
-  <div class="ambient-orb orb-accent" aria-hidden="true"></div>
+<body data-base="./">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="header-mount"></div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#" class="brand-logo" aria-label="Safe Haven Home">
-        <span class="brand-mark">SH</span>
-        <span class="brand-name">Safe Haven</span>
-      </a>
-
-      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
-        <a href="#mission" data-i18n="nav.mission">Mission</a>
-        <a href="#program" data-i18n="nav.program">6 + 2 Model</a>
-        <a href="#isa" data-i18n="nav.isa">ISA &amp; Clusters</a>
-        <a href="#contact" data-i18n="nav.contact">Partner</a>
-      </nav>
-
-      <div class="header-controls">
-        <button type="button" class="control-btn" id="lang-toggle" aria-label="Switch Language">
-          <span id="lang-label">RU</span>
-        </button>
-        <button type="button" class="control-btn" id="theme-toggle" aria-label="Switch Theme">
-          <span id="theme-icon">Light</span>
-        </button>
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero-section" id="mission">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="status-badge">
-            <span class="status-dot"></span>
-            <span data-i18n="hero.badge">Conceptual &amp; Institutional Initiative - EU Framework</span>
+  <main id="main-content">
+    <section class="hero" id="mission">
+      <div class="container hero-layout">
+        <div>
+          <div class="hero-identity">
+            <span class="brand-mark-color" aria-hidden="true"></span>
+            <span class="eyebrow">Conceptual &amp; Research Consortium - Non-Profit Ecosystem</span>
           </div>
 
-          <h1 class="hero-title" data-i18n="hero.title">
-            Systemic Social Mobility Through <span class="gradient-text">Applied Education</span> &amp; Ethical ISA
-          </h1>
+          <h1 class="hero-title">Systemic Social Mobility Through Applied Education &amp; Ethical ISA</h1>
 
-          <p class="hero-subtitle" data-i18n="hero.subtitle">
-            Safe Haven combines intensive 6 + 2 training in IT, financial literacy, and languages with holistic support and a recyclable Income Share Agreement model to eliminate poverty sustainably.
+          <p class="hero-lead">
+            Safe Haven is an international social-educational initiative studying how intensive 6 + 2 training in IT, financial literacy, and languages can pair with holistic support and a recyclable Income Share Agreement model.
           </p>
 
           <div class="hero-actions">
-            <a href="mailto:safehaven.nco@gmail.com?subject=Safe%20Haven%20Partnership%20Inquiry" class="btn btn-primary" data-i18n="hero.ctaPrimary">
-              Explore Partnership
+            <a href="mailto:safehaven.nco@gmail.com?subject=Safe%20Haven%20Partnership%20Inquiry" class="btn btn-primary">
+              Contact the Initiative
             </a>
-            <a href="#program" class="btn btn-secondary" data-i18n="hero.ctaSecondary">
-              View 6 + 2 Curriculum
+            <a href="#program" class="btn btn-secondary">
+              Explore 6 + 2 Model
             </a>
-          </div>
-
-          <div class="hero-pills">
-            <span class="pill-item" data-i18n="hero.pill1">EU Regional Clusters</span>
-            <span class="pill-item" data-i18n="hero.pill2">Holistic Support Track</span>
-            <span class="pill-item" data-i18n="hero.pill3">Non-Commercial Governance</span>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="showcase-card">
-            <div class="showcase-top">
-              <span class="showcase-tag" data-i18n="showcase.tag">INSTITUTIONAL ARCHITECTURE</span>
-              <span class="showcase-pill" data-i18n="showcase.pill">6 + 2 &amp; ISA</span>
-            </div>
-
-            <div class="hero-metrics">
-              <div class="metric-card">
-                <span class="metric-value">6 + 2</span>
-                <span class="metric-label" data-i18n="metrics.duration">Months Intensive &amp; Career Track</span>
-              </div>
-              <div class="metric-card">
-                <span class="metric-value">10 - 12</span>
-                <span class="metric-label" data-i18n="metrics.cohort">Students per Mini-Cohort</span>
-              </div>
-              <div class="metric-card">
-                <span class="metric-value">10%</span>
-                <span class="metric-label" data-i18n="metrics.isa">Recyclable ISA Above $450/mo</span>
-              </div>
-              <div class="metric-card">
-                <span class="metric-value">80%+</span>
-                <span class="metric-label" data-i18n="metrics.placement">Target Placement Benchmark</span>
-              </div>
-            </div>
-
-            <div class="showcase-footer">
-              <div class="cycle-step">
-                <span class="step-num">01</span>
-                <span class="step-text" data-i18n="cycle.s1">6-Mo Core + Corp. Adaptation</span>
-              </div>
-              <span class="step-arrow">-&gt;</span>
-              <div class="cycle-step">
-                <span class="step-num">02</span>
-                <span class="step-text" data-i18n="cycle.s2">2-Mo Internship &amp; Placement</span>
-              </div>
-              <span class="step-arrow">-&gt;</span>
-              <div class="cycle-step">
-                <span class="step-num">03</span>
-                <span class="step-text" data-i18n="cycle.s3">Recyclable ISA Fund</span>
-              </div>
-            </div>
+        <aside class="hero-ledger" aria-label="Model target benchmarks">
+          <div class="ledger-row">
+            <span class="ledger-value">6 + 2</span>
+            <span class="ledger-label">Months structured training and career track</span>
           </div>
-        </div>
+          <div class="ledger-row">
+            <span class="ledger-value">10 - 12</span>
+            <span class="ledger-label">Learners per mini-cohort (up to 15 maximum)</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-value">10%</span>
+            <span class="ledger-label">Proposed ISA contribution threshold above $450/mo</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-value">80%+</span>
+            <span class="ledger-label">Target employment conversion benchmark</span>
+          </div>
+          <p class="ledger-caption">
+            All figures represent conceptual research benchmarks for pilot design and do not constitute a commercial offer.
+          </p>
+        </aside>
       </div>
     </section>
 
-    <section class="content-section" id="program">
+    <section class="section section-subtle" id="program">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker" data-i18n="program.kicker">CURRICULUM &amp; COHORT DESIGN</span>
-          <h2 class="section-title" data-i18n="program.title">Structured 6 + 2 Pathway Built for Real Employability</h2>
-          <p class="section-desc" data-i18n="program.desc">
-            Small cohorts of 10 - 12 learners (up to 15 max) receive technical, financial, and language training alongside practical corporate readiness before entering 2-month internships.
+        <div class="section-intro">
+          <div>
+            <span class="eyebrow">Curriculum &amp; Cohort Design</span>
+            <h2 class="section-title">Structured 6 + 2 Pathway for Practical Employability</h2>
+          </div>
+          <p class="section-desc">
+            Designed around small, high-attention cohorts of 10 - 12 participants, the model links technical foundations, financial literacy, and working language training with corporate adaptation before a supervised internship phase.
           </p>
         </div>
 
-        <div class="feature-grid">
-          <article class="feature-card">
-            <div class="card-index">01</div>
-            <h3 class="card-title" data-i18n="prog.c1.title">Months 1 - 5: Core Skills Sprint</h3>
-            <p class="card-text" data-i18n="prog.c1.text">
-              Applied IT fundamentals, digital tools, financial literacy, and working language proficiency delivered in high-attention small groups.
+        <div class="pathway-grid">
+          <article class="pathway-item">
+            <span class="pathway-index">Phase 01 - Months 1 - 5</span>
+            <h3 class="pathway-title">Core Skills Sprint</h3>
+            <p class="pathway-text">
+              Applied IT fundamentals, everyday digital tooling, personal financial literacy, and working language fluency delivered in focused seminar groups.
             </p>
           </article>
 
-          <article class="feature-card">
-            <div class="card-index">02</div>
-            <h3 class="card-title" data-i18n="prog.c2.title">Month 6: Corporate Adaptation</h3>
-            <p class="card-text" data-i18n="prog.c2.text">
-              Dedicated workplace readiness module covering business communication, workflow discipline, ethics, and employer expectations.
+          <article class="pathway-item">
+            <span class="pathway-index">Phase 02 - Month 6</span>
+            <h3 class="pathway-title">Corporate Adaptation</h3>
+            <p class="pathway-text">
+              Dedicated workplace readiness covering business communication, workflow discipline, professional ethics, and practical employer expectations.
             </p>
           </article>
 
-          <article class="feature-card">
-            <div class="card-index">03</div>
-            <h3 class="card-title" data-i18n="prog.c3.title">Months 7 - 8: Paid / Partner Track</h3>
-            <p class="card-text" data-i18n="prog.c3.text">
-              Two-month supervised career placement and portfolio sprint aimed at an 80%+ employment conversion rate.
+          <article class="pathway-item">
+            <span class="pathway-index">Phase 03 - Months 7 - 8</span>
+            <h3 class="pathway-title">Partner &amp; Career Track</h3>
+            <p class="pathway-text">
+              Two-month supervised internship and portfolio sprint oriented toward sustainable entry-level placement and an 80%+ conversion benchmark.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="content-section section-alt" id="isa">
+    <section class="section" id="isa">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker" data-i18n="isa.kicker">SUSTAINABLE ECONOMICS &amp; EU CLUSTERS</span>
-          <h2 class="section-title" data-i18n="isa.title">Self-Renewing ISA Funding Across European Clusters</h2>
-          <p class="section-desc" data-i18n="isa.desc">
-            Graduates contribute 10% of income only after crossing the $450/month threshold, recycling capital into future cohorts across regional EU hubs.
+        <div class="section-intro">
+          <div>
+            <span class="eyebrow">Governance &amp; Economics</span>
+            <h2 class="section-title">Recyclable ISA Architecture Across Regional EU Clusters</h2>
+          </div>
+          <p class="section-desc">
+            To avoid upfront tuition barriers and single-city bottlenecks, the research model separates educational delivery from financial administration and emphasizes distributed European regional clusters.
           </p>
         </div>
 
-        <div class="feature-grid two-col">
-          <article class="feature-card highlight-card">
-            <div class="card-index accent-index">ISA</div>
-            <h3 class="card-title" data-i18n="isa.c1.title">Protective Income Share Agreement</h3>
-            <p class="card-text" data-i18n="isa.c1.text">
-              Zero upfront tuition barriers. Repayment activates solely once monthly earnings exceed $450, keeping early career cash flow protected while replenishing the hub pool.
+        <div class="framework-grid">
+          <article class="framework-block">
+            <h3 class="framework-title">Protective Income Share Agreement Concept</h3>
+            <p class="framework-text">
+              Within the proposed framework, graduates would contribute 10% of earned income only after exceeding a monthly threshold of $450, recycling capital into future cohorts while safeguarding early-career cash flow.
             </p>
+            <ul class="framework-list">
+              <li>Zero upfront tuition under the conceptual pilot model</li>
+              <li>External administration by licensed partners (e.g., CHANCEN eG)</li>
+              <li>Safe Haven does not act as a bank, lender, or microfinance provider</li>
+            </ul>
           </article>
 
-          <article class="feature-card">
-            <div class="card-index">EU</div>
-            <h3 class="card-title" data-i18n="isa.c2.title">Regional European Union Expansion</h3>
-            <p class="card-text" data-i18n="isa.c2.text">
-              Modeled for balanced regional EU clusters rather than a single city dependency, enabling institutional grants, corporate partners, and cross-border scaling.
+          <article class="framework-block secondary">
+            <h3 class="framework-title">Regional European Union Cluster Strategy</h3>
+            <p class="framework-text">
+              Rather than concentrating resources in one metropolitan center, the ecosystem is structured for balanced regional clusters capable of collaborating with institutional grants, civic bodies, and employers.
             </p>
+            <ul class="framework-list">
+              <li>Non-commercial governance and transparent charter framework</li>
+              <li>Cross-border institutional and research cooperation</li>
+              <li>GDPR-aware minimal data practices across public materials</li>
+            </ul>
           </article>
+        </div>
+
+        <div class="notice-band" role="note">
+          <strong>Non-Offer Notice:</strong> Safe Haven is a conceptual and research consortium. Nothing on this site constitutes a public offer, financial product, or solicitation of funds. Read the full <a href="./legal/disclaimer.html" class="text-link">Disclaimer</a> and <a href="./legal/privacy.html" class="text-link">Privacy Notice</a> for compliance details.
         </div>
       </div>
     </section>
 
-    <section class="cta-section" id="contact">
+    <section class="section section-subtle" id="documentation">
       <div class="container">
-        <div class="cta-box">
-          <div class="cta-copy">
-            <span class="section-kicker" data-i18n="cta.kicker">INSTITUTIONAL OUTREACH</span>
-            <h2 class="cta-title" data-i18n="cta.title">Build Scalable Social Mobility With Safe Haven</h2>
-            <p class="cta-text" data-i18n="cta.text">
-              Connect with the Safe Haven initiative for institutional partnerships, pilot cluster discussions, or program documentation.
-            </p>
+        <div class="section-intro">
+          <div>
+            <span class="eyebrow">Institutional Reference</span>
+            <h2 class="section-title">Documentation &amp; Legal Overview</h2>
           </div>
-          <a href="mailto:safehaven.nco@gmail.com?subject=Safe%20Haven%20Institutional%20Inquiry" class="btn btn-primary" data-i18n="cta.btn">
-            Contact safehaven.nco@gmail.com
+          <p class="section-desc">
+            Key governance summaries and compliance notices are maintained as dedicated internal pages. Full Russian and English charter editions are stored separately in Google Drive and are not dumped onto the landing page.
+          </p>
+        </div>
+
+        <div class="doc-list">
+          <a href="./legal/charter.html" class="doc-row">
+            <span class="doc-row-title">Charter Overview</span>
+            <span class="doc-row-desc">Core mission, non-profit consortium scope, and reference to full RU and EN charter editions.</span>
+            <span class="doc-row-action">Read &rarr;</span>
           </a>
+          <a href="./legal/disclaimer.html" class="doc-row">
+            <span class="doc-row-title">Disclaimer &amp; Non-Offer</span>
+            <span class="doc-row-desc">Clarification on non-banking status, external licensed ISA administration, and conceptual benchmarks.</span>
+            <span class="doc-row-action">Read &rarr;</span>
+          </a>
+          <a href="./legal/privacy.html" class="doc-row">
+            <span class="doc-row-title">Privacy Notice (GDPR)</span>
+            <span class="doc-row-desc">Data minimization principles, absence of tracking cookies or backend forms, and local theme storage.</span>
+            <span class="doc-row-action">Read &rarr;</span>
+          </a>
+          <a href="./legal/contact.html" class="doc-row">
+            <span class="doc-row-title">Official Contact</span>
+            <span class="doc-row-desc">Email-only institutional inquiries, official organization channels, and founder attribution.</span>
+            <span class="doc-row-action">View &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container contact-layout">
+        <div>
+          <span class="eyebrow">Institutional Outreach</span>
+          <h2 class="section-title">Inquiries, Research Dialogue &amp; Pilot Partnerships</h2>
+          <p class="contact-lead">
+            For institutional discussions, pilot cluster inquiries, or access to the full Safe Haven charter documents, please reach out directly by email. No backend web forms or messaging bots are used.
+          </p>
+        </div>
+
+        <div class="contact-action-wrap">
+          <a href="mailto:safehaven.nco@gmail.com?subject=Safe%20Haven%20Institutional%20Inquiry" class="btn btn-primary">
+            Email safehaven.nco@gmail.com
+          </a>
+          <span class="contact-meta">Official email only - Initiated by <a href="https://rowan-brook.github.io" target="_blank" rel="noopener noreferrer" class="text-link">Rowan Brook</a></span>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span data-i18n="footer.copy">Safe Haven Initiative - Non-Commercial Social Mobility &amp; Education Hub</span>
-      <a href="mailto:safehaven.nco@gmail.com">safehaven.nco@gmail.com</a>
-    </div>
-  </footer>
-
-  <script src="./script.js"></script>
+  <div id="footer-mount"></div>
+  <script src="./header/header.js"></script>
 </body>
 </html>

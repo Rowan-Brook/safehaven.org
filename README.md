@@ -37,4 +37,4 @@ Official web platform for Safe Haven - an international social mobility initiati
 - Instagram (organization): https://www.instagram.com/safehaven_nco/ (clean URL; source QR link had tracking params)
 - Founder portfolio: https://rowan-brook.github.io/portfolio/
 - Contact email: safehaven.nco@gmail.com
-- GitHub organization/repo: TBD (confirm exact URL before finalizing footer)
+- GitHub organization/repo: https://github.com/Rowan-Brook

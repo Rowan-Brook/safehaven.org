@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Notice (GDPR) - Safe Haven</title>
+  <meta name="description" content="GDPR-aware privacy notice explaining data minimization, absence of backend forms and tracking cookies, and local theme preference storage on the Safe Haven website.">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("sh-theme");
+        if (t === "dark" || t === "light") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../header/header.css">
+  <link rel="stylesheet" href="../body/pages.css">
+</head>
+<body data-base="../">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Privacy Notice</span>
+        </nav>
+        <h1 class="page-title">Privacy Notice (GDPR)</h1>
+        <p class="page-subtitle">
+          How this static informational website minimizes data collection and handles direct email correspondence.
+        </p>
+        <p class="page-meta">Data Protection - GDPR-Aware Static Site</p>
+      </div>
+    </section>
+
+    <section class="page-body">
+      <div class="container">
+        <article class="prose">
+          <h2>1. No Backend Forms or User Accounts</h2>
+          <p>
+            This website is a static informational platform hosted for GitHub Pages. It does not operate backend web forms, user accounts, databases, or messaging widgets. No personal data is submitted through the browser on this site.
+          </p>
+
+          <h2>2. Cookies, Analytics &amp; Local Storage</h2>
+          <p>
+            Safe Haven does not place advertising cookies, behavioral trackers, or third-party analytics scripts on this site.
+          </p>
+          <ul>
+            <li><strong>Local theme preference:</strong> Your browser's <code>localStorage</code> stores a single non-personal key (<code>sh-theme</code>) holding either <code>light</code> or <code>dark</code> so the interface remembers your reading preference. This value never leaves your device.</li>
+            <li><strong>Browser translation:</strong> Rather than shipping heavy runtime translation scripts, the site remains in English (<code>lang="en"</code>) so visitors may use their browser's built-in translation features locally.</li>
+          </ul>
+
+          <h2>3. Hosting &amp; External Resources</h2>
+          <p>
+            When you visit this site, standard technical request data (such as IP address and browser user-agent) may be processed temporarily by the hosting infrastructure (GitHub Pages) and font delivery CDN (Google Fonts) to deliver the page securely. Please review the respective privacy policies of GitHub and Google for infrastructure-level details.
+          </p>
+
+          <h2>4. Email Correspondence</h2>
+          <p>
+            If you choose to contact <a href="mailto:safehaven.nco@gmail.com">safehaven.nco@gmail.com</a>, your email address and message content are processed solely to respond to your inquiry, under your voluntary consent (GDPR Art. 6(1)(a) / legitimate interest in responding to institutional correspondence, Art. 6(1)(f)). Correspondence is not sold, rented, or used for marketing lists.
+          </p>
+
+          <h2>5. Your Rights Under GDPR</h2>
+          <p>
+            Where applicable under the General Data Protection Regulation (GDPR), individuals who have communicated with Safe Haven via email may request access to, rectification of, or deletion of their correspondence by writing to <a href="mailto:safehaven.nco@gmail.com?subject=GDPR%20Data%20Request">safehaven.nco@gmail.com</a>.
+          </p>
+
+          <nav class="page-nav-footer" aria-label="Related legal pages">
+            <a href="./charter.html">Charter Overview</a>
+            <a href="./disclaimer.html">Disclaimer</a>
+            <a href="./contact.html">Official Contact</a>
+            <a href="../index.html">Back to Home</a>
+          </nav>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount"></div>
+  <script src="../header/header.js"></script>
+</body>
+</html>
