@@ -6,7 +6,7 @@ Official web platform for Safe Haven - an international social mobility initiati
 ## Overview
 - Initiative: Safe Haven (conceptual & research consortium, non-profit social-educational ecosystem).
 - Official contact: safehaven.nco@gmail.com (email only; no backend forms, no Telegram).
-- Founder attribution: Initiated by Rowan Brook (https://rowan-brook.github.io).
+- Founder attribution: Initiated by Rowan Brook (https://rowan-brook.github.io/portfolio/).
 - Hosting target: GitHub Pages (use relative paths only so it works under /<repo>/ and later on a custom domain).
 
 ## Language Strategy
@@ -22,10 +22,10 @@ Official web platform for Safe Haven - an international social mobility initiati
 
 ## Visual System & Branding
 - European institutional palette via CSS variables:
-  - Light (default/warm): bg `#F6F3EE`, text `#1E242B`, accent `#2B5B6C`, border `#E5DEC9`.
-  - Dark: bg `#12161A`, text `#ECEAE4`, accent `#6EA1B2`.
+  - Light (default): bg `#FAFAF8`, surface `#FFFFFF`, text `#1A2128`, accent `#245A6B`, border `#E3E1DB`.
+  - Dark: bg `#181E26`, surface `#202833`, text `#F2F1ED`, accent `#7AB4C6`, border `#2E3946`.
 - Logo usage: color/green flat mark (no 3D) in hero/manifesto; monochrome (`currentColor`) in header/footer.
-- Footer links: GitHub, LinkedIn (when ready), Email (`safehaven.nco@gmail.com`), copyright, portfolio link, legal pages.
+- Footer links: GitHub, LinkedIn (when ready), Instagram, Email (`safehaven.nco@gmail.com`), copyright, founder link (`Rowan Brook`), legal pages.
 
 ## Copy & Compliance Rules
 - Punctuation: use ` - ` instead of em-dashes in copy.

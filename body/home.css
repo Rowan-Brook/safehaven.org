@@ -350,6 +350,27 @@
 }
 
 @media (max-width: 560px) {
+  .hero {
+    padding: 2.5rem 0 3rem;
+  }
+
+  .hero-identity {
+    margin-bottom: 1.35rem;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .hero-title {
+    margin-bottom: 1.1rem;
+  }
+
+  .hero-lead {
+    margin-bottom: 1.65rem;
+  }
+
   .section {
     padding: 3.75rem 0;
   }
