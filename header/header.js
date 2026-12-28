@@ -12,6 +12,11 @@
       // Storage may be disabled in strict privacy contexts
     }
 
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute("content", normalized === "dark" ? "#181E26" : "#FAFAF8");
+    }
+
     const label = document.getElementById("theme-label");
     const toggle = document.getElementById("theme-toggle");
     if (label) {
@@ -54,11 +59,13 @@
 
     function closeMenu() {
       mainNav.classList.remove("open");
+      document.body.classList.remove("menu-open");
       menuToggle.setAttribute("aria-expanded", "false");
     }
 
     menuToggle.addEventListener("click", () => {
       const isOpen = mainNav.classList.toggle("open");
+      document.body.classList.toggle("menu-open", isOpen);
       menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
@@ -79,6 +86,12 @@
         !mainNav.contains(event.target) &&
         !menuToggle.contains(event.target)
       ) {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768 && mainNav.classList.contains("open")) {
         closeMenu();
       }
     });

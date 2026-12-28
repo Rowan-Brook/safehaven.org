@@ -53,17 +53,25 @@ html {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.65;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background-color: var(--bg);
   color: var(--text);
+  overflow-x: clip;
   transition: background-color var(--transition), color var(--transition);
+}
+
+body.menu-open {
+  overflow: hidden;
 }
 
 main {
@@ -79,6 +87,7 @@ svg {
 a {
   color: inherit;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 a:focus-visible,
@@ -93,6 +102,7 @@ button {
   background: none;
   border: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .skip-link {
@@ -116,7 +126,13 @@ button {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding-inline: max(clamp(1.125rem, 3.5vw, 2rem), env(safe-area-inset-left)) max(clamp(1.125rem, 3.5vw, 2rem), env(safe-area-inset-right));
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --container-max: 1200px;
+  }
 }
 
 /* Shared header slot prevents layout shift while partial loads */
@@ -417,6 +433,15 @@ button {
   color: var(--accent);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .main-nav a:hover,
+  .theme-toggle:hover,
+  .footer-list a:hover,
+  .footer-bottom a:hover {
+    color: var(--accent);
+  }
+}
+
 @media (max-width: 860px) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
@@ -428,25 +453,39 @@ button {
 }
 
 @media (max-width: 768px) {
-  .container {
-    padding: 0 1.25rem;
+  :root {
+    --header-height: 64px;
+  }
+
+  .theme-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
   }
 
   .menu-toggle {
     display: flex;
+    width: 44px;
+    height: 44px;
+    padding: 11px;
   }
 
   .main-nav {
-    position: absolute;
+    position: fixed;
     top: var(--header-height);
     left: 0;
     right: 0;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
     background-color: var(--bg-surface);
     border-bottom: 1px solid var(--border);
-    padding: 0.5rem 1.25rem 1rem;
+    box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.16);
+    padding: 0.5rem max(1.25rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-right));
     display: none;
   }
 
@@ -455,7 +494,11 @@ button {
   }
 
   .main-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
     padding: 0.75rem 0;
+    font-size: 1rem;
     border-bottom: 1px solid var(--border);
   }
 
@@ -471,8 +514,28 @@ button {
     display: none;
   }
 
+  .site-footer {
+    padding: 2.75rem 0 max(2rem, env(safe-area-inset-bottom));
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  .footer-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
