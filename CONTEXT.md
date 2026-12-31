@@ -18,10 +18,10 @@
 - No AI-slop aesthetics: restrained editorial typography, generous spacing, no neon gradients, no nested card-inside-card clutter.
 
 ## Visual System & Branding
-- European institutional palette via CSS variables:
-  - Light (default): bg `#FAFAF8`, surface `#FFFFFF`, text `#1A2128`, accent `#245A6B`, border `#E3E1DB`.
-  - Dark: bg `#181E26`, surface `#202833`, text `#F2F1ED`, accent `#7AB4C6`, border `#2E3946`.
-- Logo usage: color/green flat mark (no 3D) in hero/manifesto; monochrome (`currentColor`) in header/footer.
+- Warm European non-profit hybrid palette (inspired by EEF, Eurochild, and European Schoolnet) via CSS variables:
+  - Light (default): bg `#F6F3EE`, surface `#FFFFFF`, text `#18222B`, accent `#1E5466`, hero `#1B4B5C`, warm `#D4653E`, gold `#F2C14E`, sage `#2E6F5C`, border `#E0D9CE`.
+  - Dark: bg `#10151A`, surface `#182028`, text `#F3F1EC`, accent `#7CC0D3`, hero `#173E4C`, warm `#E57F58`, gold `#F4C860`, sage `#6BB39B`, border `#252E38`.
+- Logo usage: warm gold mark inside hero card; monochrome (`currentColor`) in header/footer.
 - Footer links: GitHub, LinkedIn (when ready), Instagram, Email (`safehaven.nco@gmail.com`), copyright, founder link (`Rowan Brook`), legal pages.
 
 ## Copy & Compliance Rules
@@ -75,12 +75,11 @@ First, read CONTEXT.md if present and list all modified files and key decisions 
    - Only ONE short pause hint beneath the stack: "Hover or hold to pause"
 
 5. Editorial human illustrations (EEF / Eurochild aesthetic):
-   - High-craft flat-geometric SVG editorial scenes with clothing, proportions, shadows, and natural posture; avoid repetitive "everyone holding a document/tablet" poses
-   - Do NOT place background figures directly behind Hero headline/body text
-   - Hero: solo seated learner at a desk/chair
-   - Program section edge: solo character with headphones/bag
-   - Directly above "Consortium & Collaboration": two conversing peers (speech bubbles, no folders/tablets)
-   - Remove the standalone walking character at the bottom before the footer so the page closes cleanly
+   - Use warm, textured gouache-style editorial illustrations (`assets/hero-learners-illo.jpg`, `assets/consortium-peers.jpg`) — NO realistic AI photos and NO primitive hand-coded SVG characters
+   - Hero: circular cream medallion showcasing the collaborating learners illustration inside the deep-teal rounded hero card
+   - Program section: three Eurochild/EUN-inspired graphic color-block phase cards with pill tags and soft paper-cut motifs
+   - Directly above "Consortium & Collaboration": cohesive peer conversation illustration in a rounded frame
+   - Remove the standalone walking character at the bottom before the footer so the page closes cleanly with a rounded teal CTA banner
 
 6. FAQ section:
    - Add a restrained FAQ section (#faq) using native <details> / <summary> accordions with concise, grounded answers aligned with the 6+2 model (10-15 cohort size, housing/meals/training, capped income-verified ISA separated from educational support, governance/consortium)

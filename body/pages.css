@@ -104,7 +104,8 @@
 .callout {
   margin: 2rem 0;
   padding: 1.35rem 1.6rem;
-  border-left: 3px solid var(--accent);
+  border-left: 4px solid var(--warm);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
   background-color: var(--accent-soft);
 }
 
