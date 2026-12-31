@@ -3,111 +3,182 @@
     return document.body.getAttribute("data-base") || "./";
   }
 
-  function applyTheme(theme) {
-    const normalized = theme === "dark" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", normalized);
-    try {
-      localStorage.setItem("sh-theme", normalized);
-    } catch (_) {
-      // Storage may be disabled in strict privacy contexts
+  function initDesktopDropdown() {
+    const dropdown = document.getElementById("legal-dropdown");
+    const trigger = document.getElementById("legal-dropdown-btn");
+    const menu = document.getElementById("legal-dropdown-menu");
+    if (!dropdown || !trigger || !menu) return;
+
+    function closeDropdown() {
+      menu.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
     }
 
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) {
-      themeMeta.setAttribute("content", normalized === "dark" ? "#181E26" : "#FAFAF8");
+    function openDropdown() {
+      menu.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
     }
 
-    const label = document.getElementById("theme-label");
-    const toggle = document.getElementById("theme-toggle");
-    if (label) {
-      label.textContent = normalized === "dark" ? "Light" : "Dark";
-    }
-    if (toggle) {
-      toggle.setAttribute("aria-pressed", String(normalized === "dark"));
-      toggle.setAttribute(
-        "aria-label",
-        normalized === "dark" ? "Switch to light theme" : "Switch to dark theme"
-      );
-    }
-  }
-
-  function initTheme() {
-    let saved = "light";
-    try {
-      const stored = localStorage.getItem("sh-theme");
-      if (stored === "light" || stored === "dark") {
-        saved = stored;
+    trigger.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (menu.hidden) {
+        openDropdown();
+      } else {
+        closeDropdown();
       }
-    } catch (_) {
-      saved = "light";
-    }
-    applyTheme(saved);
-
-    const toggle = document.getElementById("theme-toggle");
-    if (toggle) {
-      toggle.addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme");
-        applyTheme(current === "dark" ? "light" : "dark");
-      });
-    }
-  }
-
-  function initMobileMenu() {
-    const menuToggle = document.getElementById("menu-toggle");
-    const mainNav = document.getElementById("main-nav");
-    if (!menuToggle || !mainNav) return;
-
-    function closeMenu() {
-      mainNav.classList.remove("open");
-      document.body.classList.remove("menu-open");
-      menuToggle.setAttribute("aria-expanded", "false");
-    }
-
-    menuToggle.addEventListener("click", () => {
-      const isOpen = mainNav.classList.toggle("open");
-      document.body.classList.toggle("menu-open", isOpen);
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
-    mainNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMenu);
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && mainNav.classList.contains("open")) {
-        closeMenu();
-        menuToggle.focus();
-      }
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeDropdown);
     });
 
     document.addEventListener("click", (event) => {
-      if (
-        mainNav.classList.contains("open") &&
-        !mainNav.contains(event.target) &&
-        !menuToggle.contains(event.target)
-      ) {
-        closeMenu();
+      if (!menu.hidden && !dropdown.contains(event.target)) {
+        closeDropdown();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.hidden) {
+        closeDropdown();
+        trigger.focus();
+      }
+    });
+
+    dropdown.addEventListener("focusout", (event) => {
+      if (!menu.hidden && event.relatedTarget && !dropdown.contains(event.relatedTarget)) {
+        closeDropdown();
+      }
+    });
+  }
+
+  function initDrawer() {
+    const menuToggle = document.getElementById("menu-toggle");
+    const drawer = document.getElementById("nav-drawer");
+    const drawerClose = document.getElementById("drawer-close");
+    const backdrop = document.getElementById("nav-backdrop");
+    if (!menuToggle || !drawer || !backdrop) return;
+
+    let closeTimer = null;
+
+    function getFocusable() {
+      return Array.from(
+        drawer.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => !el.hidden && el.offsetParent !== null);
+    }
+
+    function openDrawer() {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      drawer.hidden = false;
+      backdrop.hidden = false;
+      document.body.classList.add("menu-open");
+      menuToggle.setAttribute("aria-expanded", "true");
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          drawer.classList.add("is-open");
+          backdrop.classList.add("is-open");
+          if (drawerClose) {
+            drawerClose.focus();
+          }
+        });
+      });
+    }
+
+    function closeDrawer(restoreFocus) {
+      drawer.classList.remove("is-open");
+      backdrop.classList.remove("is-open");
+      document.body.classList.remove("menu-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const delay = reduceMotion ? 0 : 260;
+
+      if (closeTimer) clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        if (!drawer.classList.contains("is-open")) {
+          drawer.hidden = true;
+          backdrop.hidden = true;
+        }
+        closeTimer = null;
+      }, delay);
+
+      if (restoreFocus) {
+        menuToggle.focus();
+      }
+    }
+
+    menuToggle.addEventListener("click", () => {
+      if (drawer.classList.contains("is-open")) {
+        closeDrawer(true);
+      } else {
+        openDrawer();
+      }
+    });
+
+    if (drawerClose) {
+      drawerClose.addEventListener("click", () => closeDrawer(true));
+    }
+
+    backdrop.addEventListener("click", () => closeDrawer(true));
+
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => closeDrawer(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!drawer.classList.contains("is-open")) return;
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeDrawer(true);
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusable = getFocusable();
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 768 && mainNav.classList.contains("open")) {
-        closeMenu();
+      if (window.innerWidth > 960 && drawer.classList.contains("is-open")) {
+        closeDrawer(false);
       }
     });
   }
 
   function markActiveNav() {
     const currentPath = window.location.pathname;
-    const links = document.querySelectorAll("#main-nav a");
-    links.forEach((link) => {
+    const isLegalPage = currentPath.includes("/legal/");
+
+    document.querySelectorAll(".desktop-nav a, .nav-drawer a").forEach((link) => {
       const href = link.getAttribute("href") || "";
-      if (href.includes("#")) return;
+      if (href.includes("#") || href.startsWith("mailto:")) return;
       const targetName = href.split("/").pop();
-      if (targetName && currentPath.endsWith("/" + targetName)) {
+      if (targetName && targetName !== "index.html" && currentPath.endsWith("/" + targetName)) {
         link.setAttribute("aria-current", "page");
       }
     });
+
+    if (isLegalPage) {
+      const legalTrigger = document.getElementById("legal-dropdown-btn");
+      if (legalTrigger) {
+        legalTrigger.classList.add("is-current");
+      }
+    }
   }
 
   function initYear() {
@@ -136,8 +207,8 @@
       loadPartial("header-mount", "header/header.html", base),
       loadPartial("footer-mount", "body/footer.html", base)
     ]);
-    initTheme();
-    initMobileMenu();
+    initDesktopDropdown();
+    initDrawer();
     markActiveNav();
     initYear();
   });

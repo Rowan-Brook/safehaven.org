@@ -1,27 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#FAFAF8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F3EE">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12161A">
   <title>Privacy Notice (GDPR) - Safe Haven</title>
-  <meta name="description" content="GDPR-aware privacy notice explaining data minimization, absence of backend forms and tracking cookies, and local theme preference storage on the Safe Haven website.">
+  <meta name="description" content="GDPR-aware privacy notice explaining data minimization and the absence of backend forms, tracking cookies, and localStorage persistence on the Safe Haven website.">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("sh-theme");
-        if (t === "dark" || t === "light") {
-          document.documentElement.setAttribute("data-theme", t);
-          var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute("content", t === "dark" ? "#181E26" : "#FAFAF8");
-        }
-      } catch (_) {}
-    })();
-  </script>
   <link rel="stylesheet" href="../header/header.css">
   <link rel="stylesheet" href="../body/pages.css">
 </head>
@@ -55,10 +45,10 @@
 
           <h2>2. Cookies, Analytics &amp; Local Storage</h2>
           <p>
-            Safe Haven does not place advertising cookies, behavioral trackers, or third-party analytics scripts on this site.
+            Safe Haven does not place advertising cookies, behavioral trackers, third-party analytics scripts, or <code>localStorage</code> tracking keys on this site.
           </p>
           <ul>
-            <li><strong>Local theme preference:</strong> Your browser's <code>localStorage</code> stores a single non-personal key (<code>sh-theme</code>) holding either <code>light</code> or <code>dark</code> so the interface remembers your reading preference. This value never leaves your device.</li>
+            <li><strong>System theme adaptation:</strong> Light and dark appearance follows your device and browser preference via CSS (<code>prefers-color-scheme</code>). No preference is saved in cookies or browser storage.</li>
             <li><strong>Browser translation:</strong> Rather than shipping heavy runtime translation scripts, the site remains in English (<code>lang="en"</code>) so visitors may use their browser's built-in translation features locally.</li>
           </ul>
 

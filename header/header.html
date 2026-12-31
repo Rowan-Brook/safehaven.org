@@ -5,31 +5,98 @@
       <span class="brand-name">Safe Haven</span>
     </a>
 
-    <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
-      <a href="{{BASE}}index.html#mission">Mission</a>
-      <a href="{{BASE}}index.html#program">6 + 2 Model</a>
-      <a href="{{BASE}}index.html#isa">ISA Framework</a>
-      <a href="{{BASE}}legal/charter.html">Charter</a>
-      <a href="{{BASE}}legal/contact.html">Contact</a>
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="{{BASE}}index.html#mission">About</a>
+      <a href="{{BASE}}index.html#program">6+2 Program</a>
+      <a href="{{BASE}}index.html#how-it-works">How it works</a>
+      <a href="{{BASE}}index.html#consortium">Consortium</a>
+      <a href="{{BASE}}index.html#faq">FAQ</a>
+
+      <div class="nav-dropdown" id="legal-dropdown">
+        <button
+          type="button"
+          class="nav-dropdown-trigger"
+          id="legal-dropdown-btn"
+          aria-expanded="false"
+          aria-controls="legal-dropdown-menu"
+        >
+          <span>Legal</span>
+          <svg class="nav-chevron" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 7.5L10 12.5L15 7.5"/>
+          </svg>
+        </button>
+
+        <div class="nav-dropdown-menu" id="legal-dropdown-menu" hidden>
+          <a href="{{BASE}}legal/charter.html">Charter Overview</a>
+          <a href="{{BASE}}legal/disclaimer.html">Disclaimer &amp; Non-Offer</a>
+          <a href="{{BASE}}legal/privacy.html">Privacy Notice (GDPR)</a>
+          <a href="{{BASE}}legal/contact.html">Official Contact</a>
+        </div>
+      </div>
     </nav>
 
-    <div class="header-controls">
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false">
-        <svg class="theme-icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-        <svg class="theme-icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-        </svg>
-        <span class="theme-label" id="theme-label">Dark</span>
-      </button>
-
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
+    <button
+      type="button"
+      class="menu-toggle"
+      id="menu-toggle"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="nav-drawer"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </div>
 </header>
+
+<div class="nav-backdrop" id="nav-backdrop" hidden></div>
+
+<aside
+  class="nav-drawer"
+  id="nav-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site navigation"
+  hidden
+>
+  <div class="nav-drawer-header">
+    <a href="{{BASE}}index.html" class="brand-link">
+      <span class="brand-mark-mono" aria-hidden="true"></span>
+      <span class="brand-name">Safe Haven</span>
+    </a>
+    <button
+      type="button"
+      class="drawer-close"
+      id="drawer-close"
+      aria-label="Close navigation menu"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <nav class="nav-drawer-body" aria-label="Drawer navigation">
+    <div class="nav-group">
+      <p class="nav-group-label">Overview</p>
+      <a href="{{BASE}}index.html#mission">About &amp; Mission</a>
+      <a href="{{BASE}}index.html#program">The 6+2 Program</a>
+      <a href="{{BASE}}index.html#how-it-works">How it works</a>
+      <a href="{{BASE}}index.html#consortium">Consortium &amp; Collaboration</a>
+      <a href="{{BASE}}index.html#faq">FAQ</a>
+    </div>
+
+    <div class="nav-group">
+      <p class="nav-group-label">Governance &amp; Legal</p>
+      <a href="{{BASE}}legal/charter.html">Charter Overview</a>
+      <a href="{{BASE}}legal/disclaimer.html">Disclaimer &amp; Non-Offer</a>
+      <a href="{{BASE}}legal/privacy.html">Privacy Notice (GDPR)</a>
+      <a href="{{BASE}}legal/contact.html">Official Contact</a>
+    </div>
+  </nav>
+
+  <div class="nav-drawer-footer">
+    <a href="mailto:safehaven.nco@gmail.com" class="drawer-email">safehaven.nco@gmail.com</a>
+  </div>
+</aside>
